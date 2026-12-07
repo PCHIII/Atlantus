@@ -65,7 +65,8 @@ const markets = [
   {
     title: "Carbon Markets",
     summary:
-      "Helping clients evaluate carbon-related opportunities, partnerships, and commercial pathways."
+      "Direct seller introductions for voluntary carbon credits, durable removals, and credits that meet specific compliance requirements.",
+    link: { href: "#carbon-credits", label: "Explore carbon credits" }
   },
   {
     title: "Biotechnology",
@@ -81,6 +82,34 @@ const markets = [
     title: "Hospitality Real Estate",
     summary:
       "Supporting hospitality and real estate opportunities through qualified relationships and strategic positioning."
+  }
+];
+
+const carbonCreditPrograms = [
+  {
+    name: "Verra (VCS) & Gold Standard",
+    role: "Project certification and registries",
+    details: "Global voluntary carbon credits, including Gold Standard projects with verified contributions to the UN Sustainable Development Goals."
+  },
+  {
+    name: "ACR & Climate Action Reserve (CAR)",
+    role: "Project certification and registries",
+    details: "North American offset projects, including projects listed under California's Compliance Offset Program. California compliance requires ARB offset credits."
+  },
+  {
+    name: "Puro.earth & Isometric",
+    role: "Engineered carbon removal registries",
+    details: "Verified durable carbon removals across methods such as biochar, direct air capture with storage, and mineralization."
+  },
+  {
+    name: "ICVCM (CCP Label)",
+    role: "Carbon credit integrity benchmark",
+    details: "The Core Carbon Principles label is available for credits issued under a CCP-eligible program using a CCP-approved methodology."
+  },
+  {
+    name: "CORSIA",
+    role: "Aviation compliance scheme",
+    details: "International aviation offsetting uses emissions units that meet ICAO's eligibility rules for the applicable compliance period."
   }
 ];
 
@@ -159,6 +188,7 @@ const countries = [
         <a href="#about">Who We Are</a>
         <a href="#services">Services</a>
         <a href="#markets">Markets</a>
+        <a class="nav-featured" href="#carbon-credits">Carbon Credits for Sale</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -184,7 +214,7 @@ const countries = [
             </p>
             <div class="hero-actions" aria-label="Primary actions">
               <a class="button button-primary" href="#contact">Start a Conversation</a>
-              <a class="button button-secondary" href="#services">Explore Services</a>
+              <a class="button button-secondary" href="#carbon-credits">Carbon Credits for Sale</a>
             </div>
           </div>
           <div class="hero-panel" aria-label="Global reach">
@@ -217,6 +247,34 @@ const countries = [
             ))}
           </div>
         </aside>
+      </section>
+
+      <section class="section carbon-section" id="carbon-credits" aria-labelledby="carbon-credits-title">
+        <div class="section-grid carbon-intro">
+          <div>
+            <h2 id="carbon-credits-title">Carbon Credits for Sale</h2>
+          </div>
+          <div>
+            <p>
+              Atlantus Partners introduces buyers directly to carbon credit sellers in our network.
+              Buyers and sellers discuss pricing and terms directly, outside of marketplaces and agency channels.
+            </p>
+            <p>Ask about current availability, project types, vintages, volumes, and eligibility.</p>
+            <a class="button button-primary carbon-inquiry" href="#contact-form">Inquire About Carbon Credits</a>
+          </div>
+        </div>
+        <div class="carbon-programs">
+          <h3 id="carbon-programs-title">Registries, Integrity Labels, and Compliance</h3>
+          <ul aria-labelledby="carbon-programs-title">
+            {carbonCreditPrograms.map((program) => (
+              <li>
+                <strong>{program.name}</strong>
+                <span>{program.role}</span>
+                <p>{program.details}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section class="section section-light" id="about" aria-labelledby="about-title">
@@ -289,6 +347,7 @@ const countries = [
               <article class="market-card">
                 <h3>{market.title}</h3>
                 <p>{market.summary}</p>
+                {market.link && <a class="market-link" href={market.link.href}>{market.link.label}</a>}
               </article>
             ))}
           </div>
@@ -321,6 +380,7 @@ const countries = [
         </div>
 
         <form
+          id="contact-form"
           class="contact-form"
           action="https://formsubmit.co/e43bce5edf5d10fd72d8be27c06df5b3"
           method="POST"
