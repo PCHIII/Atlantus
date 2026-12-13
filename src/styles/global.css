@@ -770,6 +770,25 @@ h3 {
   border-color: #ffc9be;
 }
 
+.contact-submit {
+  display: grid;
+}
+
+.contact-submit button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.contact-submit p {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.contact-submit p:not(:empty) {
+  margin-top: 8px;
+}
+
 .site-footer {
   display: flex;
   align-items: center;

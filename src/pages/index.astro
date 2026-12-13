@@ -386,6 +386,7 @@ const countries = [
         >
           <input type="hidden" name="form_name" value="Atlantus" />
           <input type="hidden" name="_subject" value="New Atlantus Partners inquiry" />
+          <input type="hidden" name="_captcha" value="false" />
           <label class="form-honeypot" aria-hidden="true">
             Company Website
             <input
@@ -417,7 +418,10 @@ const countries = [
             Message
             <textarea name="message" rows="5" required></textarea>
           </label>
-          <button class="button button-primary" type="submit">Send Message</button>
+          <div class="contact-submit">
+            <button class="button button-primary" type="submit">Send Message</button>
+            <p id="contact-status" role="status"></p>
+          </div>
         </form>
       </section>
     </main>
@@ -462,6 +466,34 @@ const countries = [
             contactEmail.removeAttribute("aria-invalid");
             contactEmailError.textContent = "";
           }
+        });
+      }
+
+      const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
+      const contactSubmit = contactForm?.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const contactStatus = document.querySelector("#contact-status");
+
+      if (contactForm && contactSubmit && contactStatus) {
+        contactForm.addEventListener("input", () => {
+          const connection = document.createElement("link");
+          connection.rel = "preconnect";
+          connection.href = new URL(contactForm.action).origin;
+          document.head.append(connection);
+        }, { once: true });
+
+        contactForm.addEventListener("submit", (event) => {
+          if (contactSubmit.disabled) {
+            event.preventDefault();
+            return;
+          }
+
+          contactSubmit.disabled = true;
+          contactStatus.textContent = "Sending your message...";
+        });
+
+        window.addEventListener("pageshow", () => {
+          contactSubmit.disabled = false;
+          contactStatus.textContent = "";
         });
       }
     </script>
