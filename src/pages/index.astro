@@ -376,7 +376,6 @@ const countries = [
               </svg>
             </a>
           </div>
-          <a href="mailto:info@atlantuspartners.com">info@atlantuspartners.com</a>
         </div>
 
         <form
@@ -387,7 +386,6 @@ const countries = [
         >
           <input type="hidden" name="form_name" value="Atlantus" />
           <input type="hidden" name="_subject" value="New Atlantus Partners inquiry" />
-          <input type="hidden" name="_captcha" value="false" />
           <label class="form-honeypot" aria-hidden="true">
             Company Website
             <input
@@ -401,10 +399,20 @@ const countries = [
             Name
             <input type="text" name="name" autocomplete="name" required />
           </label>
-          <label>
-            Email Address
-            <input type="email" name="_replyto" autocomplete="email" required />
-          </label>
+          <div>
+            <label>
+              Email Address
+              <input
+                id="contact-email"
+                type="email"
+                name="_replyto"
+                autocomplete="email"
+                aria-describedby="contact-email-error"
+                required
+              />
+            </label>
+            <p class="field-error" id="contact-email-error" aria-live="polite"></p>
+          </div>
           <label>
             Message
             <textarea name="message" rows="5" required></textarea>
@@ -432,6 +440,30 @@ const countries = [
           navToggle?.setAttribute("aria-label", "Open menu");
         });
       });
+
+      const contactEmail = document.querySelector<HTMLInputElement>("#contact-email");
+      const contactEmailError = document.querySelector("#contact-email-error");
+
+      if (contactEmail && contactEmailError) {
+        contactEmail.addEventListener("invalid", (event) => {
+          event.preventDefault();
+          contactEmail.setAttribute("aria-invalid", "true");
+          contactEmailError.textContent = contactEmail.validity.valueMissing
+            ? "Enter your email address."
+            : "Enter a complete email address, such as name@example.com.";
+
+          if (contactEmail.form?.querySelector(":invalid") === contactEmail) {
+            contactEmail.focus();
+          }
+        });
+
+        contactEmail.addEventListener("input", () => {
+          if (contactEmail.validity.valid) {
+            contactEmail.removeAttribute("aria-invalid");
+            contactEmailError.textContent = "";
+          }
+        });
+      }
     </script>
 
     <footer class="site-footer">

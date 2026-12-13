@@ -756,6 +756,20 @@ h3 {
   resize: vertical;
 }
 
+.contact-form .field-error {
+  margin: 0;
+  color: #ffc9be;
+  font-size: 0.9rem;
+}
+
+.contact-form .field-error:not(:empty) {
+  margin-top: 8px;
+}
+
+.contact-form input[aria-invalid="true"] {
+  border-color: #ffc9be;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
